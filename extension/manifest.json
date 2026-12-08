@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Autoskip for Crunchyroll",
   "short_name": "Autoskip",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Unofficial. Skips intros, recaps, credits and previews on Crunchyroll with a 3-second countdown, then plays the next episode.",
   "minimum_chrome_version": "116",
   "permissions": [

@@ -5,6 +5,8 @@ const $ = (id) => document.getElementById(id);
 const NAMES = { intro: "Intro", recap: "Recap", credits: "Credits", preview: "Preview" };
 const BINGE_STEPS = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12];
 const POST_LABEL = "Post-credits";
+// The mark form's tip, as written in popup.html (restored after an error).
+const MARK_TIP = [...document.getElementById("mNote").childNodes].map((n) => n.cloneNode(true));
 // Placeholder layout for the timeline when no episode is open.
 const SAMPLE = { duration: 1440, segments: [
   { type: "recap", start: 0, end: 60 },
@@ -163,8 +165,11 @@ function iconButton(cls, icon, text, title, onClick) {
   const b = el("button", cls);
   b.type = "button";
   b.title = title;
-  b.innerHTML = `<svg><use href="#${icon}" /></svg>`;
-  b.append(text);
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", `#${icon}`);
+  svg.append(use);
+  b.append(svg, text);
   b.addEventListener("click", onClick);
   return b;
 }
@@ -379,7 +384,7 @@ function openMarkForm() {
   $("scopeShow").disabled = !showWide;
   setScope(showWide ? "show" : "episode");
   $("mNote").classList.remove("error");
-  $("mNote").innerHTML = 'Tip: in the player, press <kbd>Alt</kbd><kbd>Shift</kbd><kbd>M</kbd> at the start and again at the end.';
+  $("mNote").replaceChildren(...MARK_TIP.map((n) => n.cloneNode(true)));
   $("markForm").hidden = false;
   $("addMark").hidden = true;
   $("mStart").focus();

@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-11-19
+
+### Changed
+
+- The countdown button and the popup build their icons with DOM calls instead
+  of HTML strings. Nothing looks different; this clears the warnings from
+  Mozilla's add-on linter ahead of the Firefox Add-ons submission.
+
 ## [1.1.2] - 2026-11-19
 
 ### Changed
@@ -76,7 +84,8 @@ All notable changes to this project are documented here. The format follows
   shortcuts.
 - Settings popup with an episode timeline.
 
-[Unreleased]: https://github.com/JashanMaan28/crunchyroll-autoskip/compare/v1.1.2...HEAD
+[Unreleased]: https://github.com/JashanMaan28/crunchyroll-autoskip/compare/v1.1.3...HEAD
+[1.1.3]: https://github.com/JashanMaan28/crunchyroll-autoskip/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/JashanMaan28/crunchyroll-autoskip/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/JashanMaan28/crunchyroll-autoskip/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/JashanMaan28/crunchyroll-autoskip/compare/v1.0.0...v1.1.0

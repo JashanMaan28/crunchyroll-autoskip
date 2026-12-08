@@ -2,12 +2,34 @@
 // Lives in a closed shadow root so Crunchyroll's CSS can't touch it (and our
 // own button never looks like a native skip button to page.js).
 (function (root) {
+  // Icons as data, built with DOM calls (no HTML strings).
   const ICONS = {
-    skip: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.2v13.6a.8.8 0 0 0 1.24.66L17 12.66a.8.8 0 0 0 0-1.32L7.24 4.54A.8.8 0 0 0 6 5.2Z" fill="currentColor"/><rect x="17.5" y="4.5" width="2.5" height="15" rx="1.25" fill="currentColor"/></svg>',
-    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.2v11.6a.8.8 0 0 0 1.25.66L12 13v4.8a.8.8 0 0 0 1.25.66l8.2-5.8a.8.8 0 0 0 0-1.32l-8.2-5.8A.8.8 0 0 0 12 6.2V11L4.25 5.54A.8.8 0 0 0 3 6.2Z" fill="currentColor"/></svg>',
-    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>',
-    close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+    skip: [
+      ["path", { d: "M6 5.2v13.6a.8.8 0 0 0 1.24.66L17 12.66a.8.8 0 0 0 0-1.32L7.24 4.54A.8.8 0 0 0 6 5.2Z", fill: "currentColor" }],
+      ["rect", { x: "17.5", y: "4.5", width: "2.5", height: "15", rx: "1.25", fill: "currentColor" }]
+    ],
+    next: [
+      ["path", { d: "M3 6.2v11.6a.8.8 0 0 0 1.25.66L12 13v4.8a.8.8 0 0 0 1.25.66l8.2-5.8a.8.8 0 0 0 0-1.32l-8.2-5.8A.8.8 0 0 0 12 6.2V11L4.25 5.54A.8.8 0 0 0 3 6.2Z", fill: "currentColor" }]
+    ],
+    pause: [
+      ["rect", { x: "6", y: "5", width: "4", height: "14", rx: "1.2", fill: "currentColor" }],
+      ["rect", { x: "14", y: "5", width: "4", height: "14", rx: "1.2", fill: "currentColor" }]
+    ],
+    close: [["path", { d: "M6 6l12 12M18 6 6 18", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round" }]]
   };
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  function icon(name) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    for (const [tag, attrs] of ICONS[name]) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      svg.append(node);
+    }
+    return svg;
+  }
 
   const FONT_FAMILY = "CRAS Figtree";
 
@@ -151,10 +173,10 @@
     [hidden] { display: none !important; }
   `;
 
-  function el(tag, cls, html) {
+  function el(tag, cls, child) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
-    if (html !== undefined) e.innerHTML = html;
+    if (child) e.append(child);
     return e;
   }
 
@@ -176,7 +198,7 @@
     const fill = el("span", "face fill");
     fill.setAttribute("aria-hidden", "true");
     skip.append(base, fill);
-    const cancel = el("button", "cancel", ICONS.close);
+    const cancel = el("button", "cancel", icon("close"));
     cancel.type = "button";
     cancel.setAttribute("aria-label", "Cancel auto-skip");
     cancel.title = "Cancel (Esc)";
@@ -249,12 +271,11 @@
     }
 
     function drawFace() {
-      const icon = face.paused ? ICONS.pause : face.kind === "next" ? ICONS.next : ICONS.skip;
+      const name = face.paused ? "pause" : face.kind === "next" ? "next" : "skip";
       for (const f of [base, fill]) {
-        f.innerHTML = icon;
         const label = document.createElement("span");
         label.textContent = face.text;
-        f.append(label);
+        f.replaceChildren(icon(name), label);
       }
     }
 
