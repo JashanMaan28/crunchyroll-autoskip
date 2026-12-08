@@ -8,6 +8,11 @@ const site = __dirname
 const repo = resolve(site, '..')
 const BASE = '/crunchyroll-autoskip/'
 const REPO_URL = 'https://github.com/JashanMaan28/crunchyroll-autoskip'
+const STORES = {
+  chrome: 'https://chromewebstore.google.com/detail/autoskip-for-crunchyroll/aogflpciilbkedeajggdjlclgbpadngd',
+  edge: 'https://microsoftedge.microsoft.com/addons/detail/autoskip-for-crunchyroll/lpndindenahkpfpjmligbafalkkpjahl',
+  firefox: 'https://addons.mozilla.org/firefox/addon/autoskip-for-crunchyroll/',
+}
 
 const manifest = JSON.parse(readFileSync(resolve(repo, 'extension/manifest.json'), 'utf8'))
 
@@ -45,6 +50,9 @@ const content = (): Plugin => ({
       .replace(/<!--\s*md:([\w.]+)\s*-->/g, (_m, f) => markdown(f))
       .replace(/%VERSION%/g, manifest.version)
       .replace(/%REPO%/g, REPO_URL)
+      .replace(/%CHROME_STORE%/g, STORES.chrome)
+      .replace(/%EDGE_STORE%/g, STORES.edge)
+      .replace(/%FIREFOX_STORE%/g, STORES.firefox)
       .replace(/%BASE%/g, BASE),
   },
 })

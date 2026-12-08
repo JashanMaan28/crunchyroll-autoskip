@@ -11,13 +11,26 @@
 
 **[Website](https://jashanmaan28.github.io/crunchyroll-autoskip/)** · **[Try it in your browser](https://jashanmaan28.github.io/crunchyroll-autoskip/demo/)** · **[Guide](https://jashanmaan28.github.io/crunchyroll-autoskip/guide/)**
 
+**Get it for [Chrome](https://chromewebstore.google.com/detail/autoskip-for-crunchyroll/aogflpciilbkedeajggdjlclgbpadngd)** · **[Edge](https://microsoftedge.microsoft.com/addons/detail/autoskip-for-crunchyroll/lpndindenahkpfpjmligbafalkkpjahl)** · **[Firefox](https://addons.mozilla.org/firefox/addon/autoskip-for-crunchyroll/)**
+
 A Chrome, Edge and Firefox extension that adds Netflix-style auto-skip to crunchyroll.com. When an intro, recap, the credits or a preview starts, a **Skip** button appears and fills up over 3 seconds. When it's full, the extension skips. Click the button to skip right away, or press ✕ / Esc to watch that part.
 
 Created in [T3 Code](https://t3.codes).
 
 ## Install
 
-Download the zip for your browser from the [latest release](https://github.com/JashanMaan28/crunchyroll-autoskip/releases/latest).
+Install it from your browser's store:
+
+| Browser | Store |
+| --- | --- |
+| Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/autoskip-for-crunchyroll/aogflpciilbkedeajggdjlclgbpadngd) |
+| Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/autoskip-for-crunchyroll/lpndindenahkpfpjmligbafalkkpjahl) |
+| Firefox (128 or newer) | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/autoskip-for-crunchyroll/) |
+| Brave, Vivaldi, Opera, Arc | [Chrome Web Store](https://chromewebstore.google.com/detail/autoskip-for-crunchyroll/aogflpciilbkedeajggdjlclgbpadngd) (Opera needs its "Install Chrome Extensions" add-on) |
+
+### Install from a release
+
+To load it by hand instead, download the zip for your browser from the [latest release](https://github.com/JashanMaan28/crunchyroll-autoskip/releases/latest).
 
 **Chrome / Edge**
 
@@ -31,7 +44,7 @@ Download the zip for your browser from the [latest release](https://github.com/J
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…** and pick `crunchyroll-autoskip-firefox-<version>.zip`.
 
-Firefox removes temporary add-ons when it restarts. To keep it installed, either submit the zip to [addons.mozilla.org](https://addons.mozilla.org/developers/) as an unlisted add-on (Mozilla signs it, free), or use Firefox Developer Edition with `xpinstall.signatures.required` set to `false` in `about:config` and install the zip from `about:addons`.
+Firefox removes temporary add-ons when it restarts, so use the [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/autoskip-for-crunchyroll/) listing to keep it installed.
 
 ## What it does
 
@@ -74,7 +87,7 @@ extension/
   content/content.js     controller
   popup/                 settings popup
 scripts/build.js         Chrome + Firefox packages
-store/                   Chrome Web Store images
+store/                   store listing images
 site/                    the website (Vite + React), deployed to GitHub Pages
 test/planner.test.js
 ```

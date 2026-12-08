@@ -24,10 +24,10 @@
         <h1 id="hero-title">Skip the parts you’ve already seen</h1>
         <p class="hero__sub">Autoskip skips the recap, the opening, the end credits and the next-episode preview on Crunchyroll. A button fills up for 3 seconds, then it jumps. Press Esc to watch instead.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#install">Install for Chrome</a>
+          <a class="btn btn--primary" href="%CHROME_STORE%" rel="noopener">Add to Chrome</a>
           <a class="btn btn--secondary" href="%BASE%demo/">Try it in your browser</a>
         </div>
-        <p class="hero__meta">Also for Edge and Firefox. Free and open source.</p>
+        <p class="hero__meta">Also for <a href="%EDGE_STORE%" rel="noopener">Edge</a> and <a href="%FIREFOX_STORE%" rel="noopener">Firefox</a>. Free and open source.</p>
       </div>
       <div class="hero__stage">
         <div id="hero-demo" class="hero__demo" role="img" aria-label="An episode playing in a browser. As the opening starts, a Skip Intro button fills up over 3 seconds and the video jumps past the opening. At the ending, a Next Episode button fills up and the next episode starts."></div>
@@ -139,29 +139,25 @@
     <section class="section install" id="install" aria-labelledby="install-title">
       <div class="wrap">
         <h2 class="h2" id="install-title">Install</h2>
-        <p class="lede">The Chrome Web Store listing is in review. Until it’s approved, install it from the release on GitHub. It takes a minute.</p>
+        <p class="lede">Get it from your browser’s store, then pin the orange icon so the settings are one click away. Updates install on their own.</p>
         <div class="install__grid">
           <div class="install__card">
-            <h3>Chrome and Edge</h3>
-            <ol>
-              <li>Download <code>crunchyroll-autoskip-chrome-%VERSION%.zip</code> and unzip it.</li>
-              <li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>) and turn on <b>Developer mode</b>.</li>
-              <li>Click <b>Load unpacked</b> and pick the unzipped folder.</li>
-              <li>Pin the orange icon so the settings are one click away.</li>
-            </ol>
-            <a class="btn btn--primary" href="%REPO%/releases/latest/download/crunchyroll-autoskip-chrome-%VERSION%.zip">Download for Chrome</a>
+            <h3>Chrome</h3>
+            <p>Also works in Brave, Vivaldi, Arc and Opera.</p>
+            <a class="btn btn--primary" href="%CHROME_STORE%" rel="noopener">Add to Chrome</a>
+          </div>
+          <div class="install__card">
+            <h3>Edge</h3>
+            <p>From Microsoft Edge Add-ons.</p>
+            <a class="btn btn--secondary" href="%EDGE_STORE%" rel="noopener">Get it for Edge</a>
           </div>
           <div class="install__card">
             <h3>Firefox <span class="muted">128 or newer</span></h3>
-            <ol>
-              <li>Download <code>crunchyroll-autoskip-firefox-%VERSION%.zip</code>.</li>
-              <li>Open <code>about:debugging#/runtime/this-firefox</code>.</li>
-              <li>Click <b>Load Temporary Add-on</b> and pick the zip.</li>
-              <li>Firefox removes temporary add-ons when it restarts. The <a href="%REPO%#install" rel="noopener">README</a> explains how to keep it.</li>
-            </ol>
-            <a class="btn btn--secondary" href="%REPO%/releases/latest/download/crunchyroll-autoskip-firefox-%VERSION%.zip">Download for Firefox</a>
+            <p>From Firefox Add-ons, on desktop.</p>
+            <a class="btn btn--secondary" href="%FIREFOX_STORE%" rel="noopener">Add to Firefox</a>
           </div>
         </div>
+        <p class="install__alt">Rather load it by hand? The zips are in the <a href="%REPO%/releases/latest" rel="noopener">latest release</a> on GitHub, and the <a href="%REPO%#install-from-a-release" rel="noopener">README</a> has the steps.</p>
       </div>
     </section>
 
